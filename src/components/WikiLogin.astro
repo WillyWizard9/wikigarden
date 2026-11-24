@@ -4,15 +4,16 @@ const aliatLogo="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACEBAMAAACja
 <section class="loginShell">
  <div class="loginScene"><div class="loginSceneInner"><span>WIKIGARDEN · ALIAT</span><h2>Conocimiento que hace crecer tu garden.</h2><p>Descubre cómo llevar el control del inventario a otro nivel.</p></div></div>
  <div class="loginCard"><div class="loginBrand"><img src="/favicon.svg" alt="" /><h1>Wiki<span>Garden</span></h1><p>Tu espacio de aprendizaje y mejora del inventario</p></div>
- <form id="wg-login"><h2>Bienvenido</h2><p>Introduce tu usuario y contraseña para continuar.</p><label>Usuario<input name="username" type="text" autocomplete="username" required placeholder="Tu nombre o usuario"/></label><label>Contraseña<span class="loginPasswordField"><input name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"/><button type="button" class="loginPasswordToggle" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">Mostrar</button></span></label><button type="submit">Entrar a WikiGarden →</button><small>Acceso de demostración: cualquier usuario y contraseña permite entrar. Este formulario no autentica identidades ni protege información privada.</small><button type="button" id="wg-forgot-password" class="loginTextButton">¿No recuerdas tu contraseña?</button></form><form id="wg-recover" hidden><h2>Recuperar contraseña</h2><p>Escribe tu email y te enviaremos un enlace para elegir una contraseña nueva.</p><label>Email<input name="recoveryEmail" type="email" autocomplete="email" required placeholder="tu@garden.es"/></label><button type="submit">Enviar enlace →</button><p role="status" aria-live="polite" data-recovery-status></p><button type="button" class="loginTextButton" id="wg-back-login">Volver a iniciar sesión</button></form><form id="wg-accept-invite" hidden><h2 id="wg-password-title">Establece tu contraseña</h2><p id="wg-password-description">Elige una contraseña segura para acceder a WikiGarden.</p><label>Contraseña nueva<input name="newPassword" type="password" autocomplete="new-password" minlength="10" required placeholder="Mínimo 10 caracteres"/></label><label>Repite la contraseña<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required /></label><button type="submit">Activar mi cuenta →</button><p role="alert" data-invite-error></p></form>
+ <form id="wg-login"><h2>Bienvenido</h2><p>Introduce tu usuario y contraseña para continuar.</p><label>Usuario<input name="username" type="text" autocomplete="username" required placeholder="Tu nombre o usuario"/></label><label>Contraseña<span class="loginPasswordField"><input name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"/><button type="button" class="loginPasswordToggle" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">Mostrar</button></span></label><button type="submit">Entrar a WikiGarden →</button><small>Acceso de demostración: cualquier usuario y contraseña permite entrar. Este formulario no autentica identidades ni protege información privada.</small><button type="button" id="wg-forgot-password" class="loginTextButton">¿No recuerdas tu contraseña?</button><p class="signupPrompt">¿Todavía no tienes cuenta? <button type="button" class="loginTextButton" id="wg-start-signup">Crear una cuenta gratis</button></p></form><form id="wg-signup" hidden><h2>Crea tu cuenta</h2><p>Regístrate gratis para acceder a los recursos de WikiGarden.</p><label>Email<input name="signupEmail" type="email" autocomplete="email" maxlength="180" required placeholder="tu@garden.es"/></label><label>Contraseña<input name="signupPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="Mínimo 10 caracteres"/></label><label>Repite tu contraseña<input name="signupConfirm" type="password" autocomplete="new-password" minlength="10" maxlength="128" required/></label><label>Nombre de tu garden<input name="signupGarden" type="text" autocomplete="organization" minlength="2" maxlength="105" required placeholder="Ej. Garden Primavera"/></label><p class="signupNote">Crearemos un espacio propio para tu cuenta. Indicar el nombre de un garden no concede acceso a las cuentas de sus empleados.</p><button type="submit">Crear mi cuenta →</button><p role="status" aria-live="polite" data-signup-status></p><button type="button" class="loginTextButton" id="wg-back-signup">Ya tengo cuenta. Iniciar sesión</button></form><form id="wg-recover" hidden><h2>Recuperar contraseña</h2><p>Escribe tu email y te enviaremos un enlace para elegir una contraseña nueva.</p><label>Email<input name="recoveryEmail" type="email" autocomplete="email" required placeholder="tu@garden.es"/></label><button type="submit">Enviar enlace →</button><p role="status" aria-live="polite" data-recovery-status></p><button type="button" class="loginTextButton" id="wg-back-login">Volver a iniciar sesión</button></form><form id="wg-accept-invite" hidden><h2 id="wg-password-title">Establece tu contraseña</h2><p id="wg-password-description">Elige una contraseña segura para acceder a WikiGarden.</p><label>Contraseña nueva<input name="newPassword" type="password" autocomplete="new-password" minlength="10" required placeholder="Mínimo 10 caracteres"/></label><label>Repite la contraseña<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required /></label><button type="submit">Activar mi cuenta →</button><p role="alert" data-invite-error></p></form>
  <div class="loginPartners"><span>UNA INICIATIVA DE ALIAT · CON EL PATROCINIO DE VITHAL GARDEN</span><div><div class="loginPartner"><a href="https://vithalgarden.com/es/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Vithal Garden (abre en nueva pestaña)" class="sponsorLogoLink"><img src="/vithal-garden-clean.svg" alt="Vithal Garden" /></a></div><div class="loginPartner"><img src={aliatLogo} alt="ALIAT" /><b>ALIAT</b></div><div class="loginPartner"><a href="https://cymara.es/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Cymara (abre en nueva pestaña)" class="cymaraLogoLink"><img src="/cymara-brand.svg" alt="Cymara" /></a></div></div></div></div>
 </section>
 <script is:inline>
 (function(){
  const login=document.getElementById('wg-login');
  const recover=document.getElementById('wg-recover');
+ const signup=document.getElementById('wg-signup');
  const setPassword=document.getElementById('wg-accept-invite');
- if(!login||!recover||!setPassword)return;
+ if(!login||!recover||!setPassword||!signup)return;
  const username=login.querySelector('[name="username"]');
  const password=login.querySelector('[name="password"]');
  const togglePassword=login.querySelector('.loginPasswordToggle');
@@ -32,7 +33,7 @@ const aliatLogo="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACEBAMAAACja
  const action=searchParams.get('action')||hashParams.get('type')||'';
  const linkError=hashParams.get('error_code')||searchParams.get('error_code')||hashParams.get('error')||searchParams.get('error');
  const creatingPassword=!linkError&&(action==='recovery'||action==='invite');
- function show(element){for(const f of [login,recover,setPassword])f.hidden=f!==element}
+ function show(element){for(const f of [login,recover,setPassword,signup])f.hidden=f!==element}
  if(linkError){
   show(recover);
   const status=recover.querySelector('[data-recovery-status]');
@@ -63,7 +64,7 @@ const aliatLogo="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACEBAMAAACja
   if(!auth.enabled)return;
   username.type='email';username.autocomplete='email';username.placeholder='tu@garden.es';
   username.closest('label').firstChild.textContent='Correo electrónico';
-  helper.textContent='Acceso exclusivo para usuarios invitados. Introduce tu email y contraseña.';
+  helper.textContent='Accede con tu email y contraseña. Si todavía no tienes cuenta, puedes registrarte gratis.';
   if(auth.user){
    const next=new URLSearchParams(location.search).get('next')||'/';
    location.replace(next.startsWith('/')&&!next.startsWith('//')&&!next.startsWith('/acceso')?next:'/');
@@ -71,6 +72,47 @@ const aliatLogo="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACEBAMAAACja
  }
  document.addEventListener('wikigarden:auth-initialized',authReady);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',authReady,{once:true});else authReady();
+ document.getElementById('wg-start-signup').addEventListener('click',()=>{show(signup);signup.querySelector('[name="signupEmail"]').value=username.type==='email'?username.value:'';});
+ document.getElementById('wg-back-signup').addEventListener('click',()=>show(login));
+ signup.addEventListener('submit',async e=>{
+  e.preventDefault();if(!signup.reportValidity())return;
+  const email=signup.querySelector('[name="signupEmail"]').value.trim().toLowerCase();
+  const pass=signup.querySelector('[name="signupPassword"]').value;
+  const confirm=signup.querySelector('[name="signupConfirm"]').value;
+  const garden=signup.querySelector('[name="signupGarden"]').value.trim();
+  const status=signup.querySelector('[data-signup-status]');
+  status.style.color='#a53d35';
+  if(pass!==confirm){status.textContent='Las contraseñas no coinciden.';return}
+  if(garden.length<2||garden.length>105){status.textContent='Introduce el nombre de tu garden (2 a 105 caracteres).';return}
+  const btn=signup.querySelector('[type="submit"]');btn.disabled=true;btn.textContent='Creando tu cuenta…';status.textContent='';
+  try{
+   const auth=window.wikiAuth;
+   if(!auth?.enabled||!auth?.client)throw new Error('El registro no está disponible en este entorno.');
+   await auth.ready;
+   const {data,error}=await auth.client.auth.signUp({
+    email,password:pass,
+    options:{emailRedirectTo:location.origin+'/acceso/?action=confirmed',data:{
+     wikigarden_self_registration:'true',garden_name:garden
+    }}
+   });
+   if(error)throw error;
+   if(!data?.user)throw new Error('No se pudo registrar la cuenta.');
+   status.style.color='#207856';
+   if(data.session){
+    await auth.client.auth.signOut();
+    await fetch('/api/wiki-session',{method:'DELETE'}).catch(()=>{});
+    status.textContent='Cuenta creada. Ya puedes entrar con tu email y contraseña.';
+   }else{
+    status.textContent='Revisa tu correo y confirma tu cuenta para poder iniciar sesión. Comprueba también la carpeta de spam.';
+   }
+   btn.hidden=true;
+   signup.querySelectorAll('input').forEach(el=>el.disabled=true);
+  }catch(err){
+   console.error('WikiGarden: error al registrar',err);
+   status.textContent=err?.message||'No se pudo crear la cuenta. Inténtalo de nuevo.';
+   btn.disabled=false;btn.textContent='Crear mi cuenta →';
+  }
+ });
  document.getElementById('wg-forgot-password').addEventListener('click',()=>{
   show(recover);recover.querySelector('[name="recoveryEmail"]').value=username.type==='email'?username.value:'';
  });
@@ -157,4 +199,11 @@ body:has(.loginShell) main{max-width:none!important;margin:0!important;padding:0
 
 <style is:global>
 .loginPartners .cymaraLogoLink{display:inline-flex;align-items:center;justify-content:center;border-radius:8px}.loginPartners .cymaraLogoLink:focus-visible{outline:3px solid #408f6d;outline-offset:3px}
+</style>
+
+<style is:global>
+.loginCard .signupPrompt{font-size:13px;color:#557769;display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0;text-align:center}
+.loginCard .signupPrompt .loginTextButton{font-weight:800!important;font-size:13px!important}
+.loginCard .signupNote{color:#71877b;font-size:11px;line-height:1.45;margin:0}
+.loginCard #wg-signup [data-signup-status]{font-size:13px;line-height:1.5;margin:0}
 </style>
